@@ -11,13 +11,27 @@
 <section id="practice" class="panel"><h2 id="title">人教版数学练习</h2><p class="muted" id="desc">按教材册别和单元练习。提交后可随时查看答案与完整解析。</p><div class="subtabs" id="filters"></div><div class="muted" id="count"></div><article class="question"><div class="diagram" id="diagram"></div><h2 id="prompt"></h2><div id="answerArea"></div><div class="feedback hidden" id="fb"></div><div class="row"><button class="secondary" id="restart">重新开始本单元</button><button class="primary" id="next" disabled>提交答案</button></div></article></section>
 <section id="records" class="panel hidden"><h2>📚 全部答题记录</h2><p class="muted">每次作答都会保存，包括答对和答错的题。点击“查看解析”可以复习完整过程。</p><div id="recordList"></div></section>
 <section id="wrong" class="panel hidden"><h2>❗错题本</h2><p class="muted">错题会一直保留，重新练会也不会自动删除，方便回头巩固。</p><div id="wrongList"></div><button class="secondary" id="clearWrong">清空错题本</button></section>
-<section id="geo" class="panel hidden"><h2>📐 几何动态课堂：拉窗帘与阴影面积</h2><p class="muted">拖动滑块，观察窗帘移动后露出的区域。重点理解：移动改变位置，露出/遮挡的面积随之变化；求阴影面积时先看整体，再减去被遮挡部分。</p>
-<div class="lesson"><b>情境：</b>窗户是一个长方形，窗帘从左向右拉动。蓝色表示窗户，紫色表示窗帘，黄色表示露出的部分。</div>
-<div class="diagram"><svg id="curtainSvg" viewBox="0 0 620 300" role="img" aria-label="拉窗帘动态面积示意图"><defs><clipPath id="winClip"><rect x="70" y="35" width="480" height="205"/></clipPath></defs><rect x="70" y="35" width="480" height="205" rx="3" fill="#dbeafe" stroke="#334b78" stroke-width="5"/><g id="glass" clip-path="url(#winClip)"><rect x="70" y="35" width="480" height="205" fill="#dbeafe"/><path d="M70 137H550 M310 35V240" stroke="#fff" stroke-width="5"/></g><rect id="curtain" x="70" y="35" width="240" height="205" fill="#9274d8" opacity=".92"/><path id="folds" d="M95 35V240 M125 35V240 M155 35V240 M185 35V240 M215 35V240 M245 35V240 M275 35V240" stroke="#d9ccff" stroke-width="3" opacity=".9"/><text x="310" y="275" font-size="16" text-anchor="middle" fill="#334b78">窗户宽度示意：480（单位长度）</text><text id="exposedLabel" x="430" y="65" font-size="17" text-anchor="middle" fill="#8a5b00">露出部分</text></svg></div>
-<label for="curtainRange"><b>拉动窗帘：</b> <span id="rangeValue">遮住 50%</span></label><input id="curtainRange" type="range" min="0" max="100" value="50" style="width:100%">
-<div class="lesson" id="curtainExplain">窗帘遮住一半，露出一半。若窗户高为 6 分米、宽为 12 分米，露出面积＝12×6×50%＝36平方分米。</div>
-<h3>课堂例题</h3><div class="lesson"><b>题目：</b>一扇长12分米、宽6分米的窗户，窗帘拉开后遮住窗户的三分之一，露出的面积是多少？<br><b>第一步：</b>先求窗户总面积：12×6＝72（平方分米）。<br><b>第二步：</b>窗帘遮住三分之一，露出的是 1－1/3＝2/3。<br><b>第三步：</b>露出面积：72×2/3＝48（平方分米）。<br><b>检验：</b>遮挡面积24，露出48，24＋48＝72，等于整扇窗户面积。</div>
-<p class="small">此动画为原创教学示意，不是对抖音视频的复制。若要严格复现“可视数理”的某一道拉窗帘题，请把视频链接或题目截图发来，我会按原题尺寸和图形制作对应动画。</p></section>
+<section id="geo" class="panel hidden">
+<h2>📐 几何可视化课堂：阴影面积一步一步学</h2>
+<p class="muted">原创示范题。每一步由孩子自己控制，也可以拖动图上的点 P，观察阴影面积怎样变化。</p>
+<div class="lesson"><b>例题：</b>长方形 ABCD 的长是 12 厘米、宽是 8 厘米。点 P 在底边 DC 上移动，求三角形 ADP 的面积。先看图形怎样一步步出现。</div>
+<div class="diagram"><svg id="geoSvg" viewBox="0 0 620 430" role="img" aria-label="可拖动点P的长方形阴影面积示意图">
+<defs><pattern id="geoGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#edf1f8" stroke-width="1"/></pattern></defs><rect x="12" y="12" width="596" height="400" rx="14" fill="url(#geoGrid)"/>
+<path d="M90 55H530V348H90Z" stroke="#344b73" stroke-width="4" fill="white"/>
+<g id="geoDims" opacity="0"><path d="M90 28H530 M90 22V34 M530 22V34 M62 55V348 M56 55H68 M56 348H68" stroke="#7d8ca8" stroke-width="1.8" fill="none"/><text x="310" y="20" text-anchor="middle" font-size="16" fill="#536684">12 厘米</text><text x="48" y="205" text-anchor="middle" font-size="16" fill="#536684" transform="rotate(-90 48 205)">8 厘米</text></g>
+<g fill="#344b73" font-size="19" font-weight="700"><text x="70" y="48">A</text><text x="540" y="48">B</text><text x="540" y="373">C</text><text x="70" y="373">D</text></g>
+<g id="geoTriangle" opacity="0"><polygon id="geoShade" points="90,55 90,348 310,348" fill="#70b7f5" opacity=".72" stroke="#2474bd" stroke-width="3"/></g>
+<g id="geoHeight" opacity="0"><path d="M90 55V348" stroke="#df8b26" stroke-width="3" stroke-dasharray="8 6"/><text x="106" y="205" fill="#b46b16" font-size="16">高 8 厘米</text></g>
+<g><circle id="geoHandle" cx="310" cy="348" r="10" fill="#f29d38" stroke="white" stroke-width="3" style="cursor:ew-resize;touch-action:none"/><text id="geoPLabel" x="310" y="382" text-anchor="middle" fill="#a45d12" font-size="18" font-weight="700">P</text></g>
+<text x="310" y="405" text-anchor="middle" fill="#7c879b" font-size="13">可拖动橙色点 P，或使用下方滑块</text></svg></div>
+<div class="lesson"><b id="geoStepTitle">第 1 步：先看整体</b><p id="geoStepText">先观察长方形 ABCD。题目给出长 12 厘米、宽 8 厘米。点 P 在底边 DC 上，可以左右移动。</p></div>
+<div class="row"><button class="secondary" id="geoPrev">上一步</button><button class="primary" id="geoNext">下一步</button><button class="secondary" id="geoPlay">▶ 自动演示</button><button class="secondary" id="geoReplay">重播</button></div>
+<label for="geoStepRange"><b>讲解进度：</b><span id="geoStepNum">1 / 5</span></label><input id="geoStepRange" type="range" min="0" max="4" value="0" step="1" style="width:100%">
+<hr style="border:0;border-top:1px solid #e8edf6;margin:18px 0">
+<label for="geoPointRange"><b>手动移动点 P：</b><span id="geoBaseValue">底边 DP = 6 厘米</span></label><input id="geoPointRange" type="range" min="0" max="12" value="6" step=".5" style="width:100%">
+<div class="lesson" id="geoCalc">三角形 ADP 的底 DP = 6 厘米，高 AD = 8 厘米。面积 = 6 × 8 ÷ 2 = 24 平方厘米。</div>
+<p class="small">学习提示：拖动 P 时，三角形的底边长度会变，但高始终是长方形的宽 8 厘米。先找底和对应的高，再套用三角形面积公式。本课是教学模型，不是视频中某道题的逐帧复刻。</p>
+</section>
 </main><footer>原创练习题，按教材知识点编排，不复制教材或教辅原题。学习记录保存在当前设备浏览器中。</footer>
 <script>
 const q=(id,unit,level,text,opts,ans,explain,type="choice",diagram="")=>({id,unit,level,text,opts,ans,explain,type,diagram});
@@ -117,6 +131,42 @@ function renderRecords(){$("recordList").innerHTML=records.length?records.map((r
 function renderWrong(){let ws=records.filter(r=>!r.correct);$("wrongList").innerHTML=ws.length?ws.map((r,i)=>'<div class="record"><span class="tag">'+esc(r.subject)+'</span><p><b>'+(i+1)+". "+esc(r.question)+'</b></p><p class="wrong">你的答案：'+esc(r.response)+'</p><p class="correct">正确答案：'+esc(r.answer)+'</p><div class="feedback">'+esc(r.explain)+'</div></div>').join(""):'<p class="muted">太棒了！目前没有错题。</p>'}
 $("recordList").onclick=e=>{let b=e.target.closest("[data-ex]");if(b)$("ex"+b.dataset.ex).classList.toggle("hidden")};
 $("clearWrong").onclick=()=>{if(confirm("确定从错题本中移除错题记录吗？（全部答题记录仍保留）")){records=records.filter(r=>r.correct);save();renderWrong()}};
-$("curtainRange").oninput=e=>{let pct=Number(e.target.value),width=480*(100-pct)/100;$("curtain").setAttribute("width",width);$("folds").setAttribute("d",Array.from({length:8},(_,i)=>"M"+(85+i*30)+" 35V240").join(" "));$("rangeValue").textContent="遮住 "+(100-pct)+"% · 露出 "+pct+"%";$("exposedLabel").setAttribute("x",70+width+(480-width)/2);$("exposedLabel").textContent="露出 "+pct+"%";$("curtainExplain").textContent="当前窗帘遮住 "+(100-pct)+"%，露出 "+pct+"%。若窗户高为6分米、宽为12分米，窗户总面积72平方分米；露出面积＝72×"+pct+"%＝"+(72*pct/100)+"平方分米。"};
+// 几何课堂：分步讲解、手动拖点和实时面积
+const geoSteps=[
+{title:"第 1 步：先看整体",text:"先观察长方形 ABCD。题目给出长 12 厘米、宽 8 厘米。点 P 在底边 DC 上，可以左右移动。"},
+{title:"第 2 步：标出已知条件",text:"底边 DC 长 12 厘米，高 AD 长 8 厘米。求三角形面积，关键是找一组对应的底和高。"},
+{title:"第 3 步：找出阴影三角形",text:"点 P 在 DC 上。连接 A、D、P，蓝色部分就是三角形 ADP。底边是 DP，高是 A 到底边 DC 的垂直距离，也就是 AD。"},
+{title:"第 4 步：为什么要除以 2？",text:"同底等高的平行四边形面积是底×高，三角形面积是它的一半。所以三角形 ADP 面积＝底 DP×高 AD÷2。"},
+{title:"第 5 步：列式并检查",text:"当 DP＝6 厘米时，面积＝6×8÷2＝24 平方厘米。拖动 P 改变底边长度，面积也会跟着变化；高仍是 8 厘米。"}
+];
+let geoStep=0,geoTimer=null,geoP=6;
+function updateGeo(){
+ const x=90+440*geoP/12;
+ $("geoHandle").setAttribute("cx",x);$("geoPLabel").setAttribute("x",x);
+ $("geoShade").setAttribute("points","90,55 90,348 "+x+",348");
+ $("geoTriangle").setAttribute("opacity",geoStep>=2?1:0);
+ $("geoDims").setAttribute("opacity",geoStep>=1?1:0);
+ $("geoHeight").setAttribute("opacity",geoStep>=3?1:0);
+ $("geoPointRange").value=geoP;$("geoBaseValue").textContent="底边 DP = "+geoP+" 厘米";
+ const area=geoP*8/2;
+ $("geoCalc").textContent="三角形 ADP 的底 DP = "+geoP+" 厘米，高 AD = 8 厘米。面积 = "+geoP+" × 8 ÷ 2 = "+area+" 平方厘米。";
+ $("geoStepTitle").textContent=geoSteps[geoStep].title;$("geoStepText").textContent=geoSteps[geoStep].text;
+ $("geoStepNum").textContent=(geoStep+1)+" / "+geoSteps.length;$("geoStepRange").value=geoStep;
+ $("geoPrev").disabled=geoStep===0;$("geoNext").disabled=geoStep===geoSteps.length-1;
+}
+function stopGeo(){if(geoTimer){clearInterval(geoTimer);geoTimer=null;}$("geoPlay").textContent="▶ 自动演示"}
+function setGeoStep(n){geoStep=Math.max(0,Math.min(geoSteps.length-1,n));updateGeo();if(geoStep===geoSteps.length-1)stopGeo()}
+$("geoPrev").onclick=()=>{stopGeo();setGeoStep(geoStep-1)};
+$("geoNext").onclick=()=>{stopGeo();setGeoStep(geoStep+1)};
+$("geoReplay").onclick=()=>{stopGeo();geoP=6;setGeoStep(0)};
+$("geoStepRange").oninput=e=>{stopGeo();setGeoStep(Number(e.target.value))};
+$("geoPlay").onclick=()=>{if(geoTimer){stopGeo();return}if(geoStep===geoSteps.length-1)setGeoStep(0);$("geoPlay").textContent="⏸ 暂停";geoTimer=setInterval(()=>setGeoStep(geoStep+1),2300)};
+function setGeoPoint(v){geoP=Math.max(0,Math.min(12,Math.round(v*2)/2));updateGeo()}
+$("geoPointRange").oninput=e=>setGeoPoint(Number(e.target.value));
+const geoSvg=$("geoSvg"),geoHandle=$("geoHandle");let dragging=false;
+geoHandle.addEventListener("pointerdown",e=>{dragging=true;geoHandle.setPointerCapture(e.pointerId);e.preventDefault()});
+geoHandle.addEventListener("pointermove",e=>{if(!dragging)return;const pt=geoSvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(geoSvg.getScreenCTM().inverse());setGeoPoint((p.x-90)/440*12)});
+geoHandle.addEventListener("pointerup",()=>dragging=false);geoHandle.addEventListener("pointercancel",()=>dragging=false);
+updateGeo();
 save();view("math");
 </script></body></html>
