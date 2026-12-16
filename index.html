@@ -12,25 +12,16 @@
 <section id="records" class="panel hidden"><h2>📚 全部答题记录</h2><p class="muted">每次作答都会保存，包括答对和答错的题。点击“查看解析”可以复习完整过程。</p><div id="recordList"></div></section>
 <section id="wrong" class="panel hidden"><h2>❗错题本</h2><p class="muted">错题会一直保留，重新练会也不会自动删除，方便回头巩固。</p><div id="wrongList"></div><button class="secondary" id="clearWrong">清空错题本</button></section>
 <section id="geo" class="panel hidden">
-<h2>📐 几何可视化课堂：阴影面积一步一步学</h2>
-<p class="muted">原创示范题。每一步由孩子自己控制，也可以拖动图上的点 P，观察阴影面积怎样变化。</p>
-<div class="lesson"><b>例题：</b>长方形 ABCD 的长是 12 厘米、宽是 8 厘米。点 P 在底边 DC 上移动，求三角形 ADP 的面积。先看图形怎样一步步出现。</div>
-<div class="diagram"><svg id="geoSvg" viewBox="0 0 620 430" role="img" aria-label="可拖动点P的长方形阴影面积示意图">
-<defs><pattern id="geoGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#edf1f8" stroke-width="1"/></pattern></defs><rect x="12" y="12" width="596" height="400" rx="14" fill="url(#geoGrid)"/>
-<path d="M90 55H530V348H90Z" stroke="#344b73" stroke-width="4" fill="white"/>
-<g id="geoDims" opacity="0"><path d="M90 28H530 M90 22V34 M530 22V34 M62 55V348 M56 55H68 M56 348H68" stroke="#7d8ca8" stroke-width="1.8" fill="none"/><text x="310" y="20" text-anchor="middle" font-size="16" fill="#536684">12 厘米</text><text x="48" y="205" text-anchor="middle" font-size="16" fill="#536684" transform="rotate(-90 48 205)">8 厘米</text></g>
-<g fill="#344b73" font-size="19" font-weight="700"><text x="70" y="48">A</text><text x="540" y="48">B</text><text x="540" y="373">C</text><text x="70" y="373">D</text></g>
-<g id="geoTriangle" opacity="0"><polygon id="geoShade" points="90,55 90,348 310,348" fill="#70b7f5" opacity=".72" stroke="#2474bd" stroke-width="3"/></g>
-<g id="geoHeight" opacity="0"><path d="M90 55V348" stroke="#df8b26" stroke-width="3" stroke-dasharray="8 6"/><text x="106" y="205" fill="#b46b16" font-size="16">高 8 厘米</text></g>
-<g><circle id="geoHandle" cx="310" cy="348" r="10" fill="#f29d38" stroke="white" stroke-width="3" style="cursor:ew-resize;touch-action:none"/><text id="geoPLabel" x="310" y="382" text-anchor="middle" fill="#a45d12" font-size="18" font-weight="700">P</text></g>
-<text x="310" y="405" text-anchor="middle" fill="#7c879b" font-size="13">可拖动橙色点 P，或使用下方滑块</text></svg></div>
-<div class="lesson"><b id="geoStepTitle">第 1 步：先看整体</b><p id="geoStepText">先观察长方形 ABCD。题目给出长 12 厘米、宽 8 厘米。点 P 在底边 DC 上，可以左右移动。</p></div>
+<h2>📐 几何可视化课堂：阴影面积专题</h2>
+<p class="muted">参考你发来的视频里的教学思路：先看整体，再找中点和辅助线，通过分割、平移、补形或整体减空白求涂色面积。每道题都能手动控制步骤。</p>
+<div class="lesson"><b>选择题型：</b><select id="geoType" class="input" style="display:block;margin-top:8px;max-width:100%"><option value="diagonal">① 长方形对角线与等积三角形</option><option value="midpoint">② 中点问题与三角形面积</option><option value="trapezoid">③ 梯形分割与面积转化</option><option value="complement">④ 整体减空白求阴影</option></select></div>
+<div class="lesson"><b id="geoProblemTitle">例题一：对角线分割</b><div id="geoProblem">长方形长12厘米、宽8厘米，连接一条对角线。观察对角线把长方形分成的两个三角形。</div></div>
+<div class="diagram"><svg id="geoSvg" viewBox="0 0 620 390" role="img" aria-label="可交互的阴影面积几何图形"></svg></div>
+<div class="lesson"><b id="geoStepTitle">第 1 步：先看整体</b><p id="geoStepText">观察整个图形，先不要急着计算。</p></div>
 <div class="row"><button class="secondary" id="geoPrev">上一步</button><button class="primary" id="geoNext">下一步</button><button class="secondary" id="geoPlay">▶ 自动演示</button><button class="secondary" id="geoReplay">重播</button></div>
 <label for="geoStepRange"><b>讲解进度：</b><span id="geoStepNum">1 / 5</span></label><input id="geoStepRange" type="range" min="0" max="4" value="0" step="1" style="width:100%">
-<hr style="border:0;border-top:1px solid #e8edf6;margin:18px 0">
-<label for="geoPointRange"><b>手动移动点 P：</b><span id="geoBaseValue">底边 DP = 6 厘米</span></label><input id="geoPointRange" type="range" min="0" max="12" value="6" step=".5" style="width:100%">
-<div class="lesson" id="geoCalc">三角形 ADP 的底 DP = 6 厘米，高 AD = 8 厘米。面积 = 6 × 8 ÷ 2 = 24 平方厘米。</div>
-<p class="small">学习提示：拖动 P 时，三角形的底边长度会变，但高始终是长方形的宽 8 厘米。先找底和对应的高，再套用三角形面积公式。本课是教学模型，不是视频中某道题的逐帧复刻。</p>
+<div class="lesson"><label for="geoPointRange"><b id="geoControlTitle">手动改变图形：</b><span id="geoBaseValue">位置 50%</span></label><input id="geoPointRange" type="range" min="10" max="90" value="50" step="5" style="width:100%"><div id="geoCalc">面积关系和计算过程会显示在这里。</div></div>
+<p class="small">注意：这些是根据视频中出现的几类图形方法制作的原创练习模型，视频中小字和具体题目数据无法全部辨认，所以没有冒充原视频题目。后续可按你发来的清晰题目截图逐题精准复刻。</p>
 </section>
 </main><footer>原创练习题，按教材知识点编排，不复制教材或教辅原题。学习记录保存在当前设备浏览器中。</footer>
 <script>
@@ -123,7 +114,7 @@ function explanation(q,answer,correct){return (correct?"答对了！⭐":"再仔
 function advance(){let q=items[index];if(!q)return;if(!locked){let response;if(q.opts){if(selected===null)return;response=q.opts[selected]}else if(section==="en"&&engType==="填空"){response=$("fill").value.trim();if(!response)return}else response="已完成背诵";let answer=q.opts?q.opts[q.ans]:q.a;let ok=q.opts?selected===q.ans:section==="en"&&engType==="填空"?response.toLowerCase()===String(q.a).toLowerCase():true;locked=true;stats.done++;if(ok){stats.right++;stats.stars++;stats.coins+=5}let rec={time:new Date().toLocaleString(),subject:section==="math"?"数学"+(unit):section==="olym"?"奥数·"+unit:"新概念英语·"+engType,question:q.text||q.w,response,answer,correct:ok,explain:q.explain||q.e||q.m,unit:q.unit||unit};records.unshift(rec);save();if(q.opts){[...$("answerArea").querySelectorAll(".opt")].forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add("ok");if(j===selected&&!ok)b.classList.add("no")})}
 $("fb").className="feedback";$("fb").textContent=section==="en"&&engType==="背单词"?"已完成本词记忆！\n\n"+q.m+"\n"+q.ex:explanation(q,answer,ok);$("next").textContent=index===items.length-1?"完成本组":"下一题";$("next").disabled=false;
 }else{if(index<items.length-1){index++;draw()}else{$("prompt").textContent="🎉 本组完成！";$("answerArea").innerHTML="";$("fb").className="feedback";$("fb").textContent="可以切换其他单元继续练习。";$("next").disabled=true;$("next").textContent="已完成"}}}
-function view(v){section=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));["practice","records","wrong","geo"].forEach(id=>$(id).classList.toggle("hidden",id!==(v==="records"?"records":v==="wrong"?"wrong":v==="geo"?"geo":"practice")));if(v==="math"){unit="上册";$("title").textContent="人教版五年级数学";filters();setItems()}else if(v==="olym"){unit=olymSet[0].unit;$("title").textContent="奥数思维训练";filters();setItems()}else if(v==="en"){unit="填空";engType="填空";$("title").textContent="新概念英语第一册";filters();setItems()}else if(v==="records")renderRecords();else if(v==="wrong")renderWrong()}
+function view(v){section=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));["practice","records","wrong","geo"].forEach(id=>$(id).classList.toggle("hidden",id!==(v==="records"?"records":v==="wrong"?"wrong":v==="geo"?"geo":"practice")));if(v==="math"){unit="上册";$("title").textContent="人教版五年级数学";filters();setItems()}else if(v==="olym"){unit=olympSet[0].unit;$("title").textContent="奥数思维训练";filters();setItems()}else if(v==="en"){unit="填空";engType="填空";$("title").textContent="新概念英语第一册";filters();setItems()}else if(v==="records")renderRecords();else if(v==="wrong")renderWrong()}
 $("tabs").onclick=e=>{let b=e.target.closest("[data-v]");if(b)view(b.dataset.v)};
 $("filters").onclick=e=>{let b=e.target.closest("[data-unit]");if(!b)return;unit=b.dataset.unit;if(section==="en")engType=unit;filters();if(section==="en"&&unit==="背单词"){items=english["背单词"].map(w=>({w:w.w,p:w.p,m:w.m,ex:w.ex,unit:"背单词"}));index=0;draw()}else setItems()};
 $("next").onclick=advance;$("restart").onclick=()=>{index=0;draw()};
@@ -131,42 +122,70 @@ function renderRecords(){$("recordList").innerHTML=records.length?records.map((r
 function renderWrong(){let ws=records.filter(r=>!r.correct);$("wrongList").innerHTML=ws.length?ws.map((r,i)=>'<div class="record"><span class="tag">'+esc(r.subject)+'</span><p><b>'+(i+1)+". "+esc(r.question)+'</b></p><p class="wrong">你的答案：'+esc(r.response)+'</p><p class="correct">正确答案：'+esc(r.answer)+'</p><div class="feedback">'+esc(r.explain)+'</div></div>').join(""):'<p class="muted">太棒了！目前没有错题。</p>'}
 $("recordList").onclick=e=>{let b=e.target.closest("[data-ex]");if(b)$("ex"+b.dataset.ex).classList.toggle("hidden")};
 $("clearWrong").onclick=()=>{if(confirm("确定从错题本中移除错题记录吗？（全部答题记录仍保留）")){records=records.filter(r=>r.correct);save();renderWrong()}};
-// 几何课堂：分步讲解、手动拖点和实时面积
-const geoSteps=[
-{title:"第 1 步：先看整体",text:"先观察长方形 ABCD。题目给出长 12 厘米、宽 8 厘米。点 P 在底边 DC 上，可以左右移动。"},
-{title:"第 2 步：标出已知条件",text:"底边 DC 长 12 厘米，高 AD 长 8 厘米。求三角形面积，关键是找一组对应的底和高。"},
-{title:"第 3 步：找出阴影三角形",text:"点 P 在 DC 上。连接 A、D、P，蓝色部分就是三角形 ADP。底边是 DP，高是 A 到底边 DC 的垂直距离，也就是 AD。"},
-{title:"第 4 步：为什么要除以 2？",text:"同底等高的平行四边形面积是底×高，三角形面积是它的一半。所以三角形 ADP 面积＝底 DP×高 AD÷2。"},
-{title:"第 5 步：列式并检查",text:"当 DP＝6 厘米时，面积＝6×8÷2＝24 平方厘米。拖动 P 改变底边长度，面积也会跟着变化；高仍是 8 厘米。"}
-];
-let geoStep=0,geoTimer=null,geoP=6;
-function updateGeo(){
- const x=90+440*geoP/12;
- $("geoHandle").setAttribute("cx",x);$("geoPLabel").setAttribute("x",x);
- $("geoShade").setAttribute("points","90,55 90,348 "+x+",348");
- $("geoTriangle").setAttribute("opacity",geoStep>=2?1:0);
- $("geoDims").setAttribute("opacity",geoStep>=1?1:0);
- $("geoHeight").setAttribute("opacity",geoStep>=3?1:0);
- $("geoPointRange").value=geoP;$("geoBaseValue").textContent="底边 DP = "+geoP+" 厘米";
- const area=geoP*8/2;
- $("geoCalc").textContent="三角形 ADP 的底 DP = "+geoP+" 厘米，高 AD = 8 厘米。面积 = "+geoP+" × 8 ÷ 2 = "+area+" 平方厘米。";
- $("geoStepTitle").textContent=geoSteps[geoStep].title;$("geoStepText").textContent=geoSteps[geoStep].text;
- $("geoStepNum").textContent=(geoStep+1)+" / "+geoSteps.length;$("geoStepRange").value=geoStep;
- $("geoPrev").disabled=geoStep===0;$("geoNext").disabled=geoStep===geoSteps.length-1;
+// 几何课堂：四类面积题型，分步控制与手动调整
+const geoLessons={
+diagonal:{title:"例题一：对角线分割",problem:"长方形长12厘米、宽8厘米，连接一条对角线。观察对角线把长方形分成的两个三角形。",control:"移动分割点：",steps:[
+["第1步：看整体","长方形长12厘米、宽8厘米，先求整体面积：12×8＝96平方厘米。"],
+["第2步：画出对角线","对角线把长方形分成两个三角形。两个三角形底都可以取长方形的长12厘米，高都是宽8厘米。"],
+["第3步：观察等积关系","两个三角形底相同、高相同，所以面积相等。每个三角形都是长方形面积的一半。"],
+["第4步：列式计算","一个三角形面积＝12×8÷2＝48平方厘米。"],
+["第5步：检查","两个三角形面积合起来48＋48＝96平方厘米，正好等于长方形面积。"]
+]},
+midpoint:{title:"例题二：中点与三角形面积",problem:"三角形 ABC 的底 BC 长12厘米，高为8厘米，M 在 BC 上。拖动 M，观察三角形 ABM 的面积变化；当 M 是中点时会怎样？",control:"移动点 M：",steps:[
+["第1步：认识中点","底边 BC 长12厘米，高为8厘米。M 可以在 BC 上移动。"],
+["第2步：找到对应底和高","三角形 ABM 的底是 BM，高是从 A 到直线 BC 的垂直距离，始终是8厘米。"],
+["第3步：观察面积变化","拖动 M，BM 变长或变短，三角形面积也按比例变化；高没有改变。"],
+["第4步：当 M 是中点","中点表示 BM＝MC＝6厘米。三角形 ABM 面积＝6×8÷2＝24平方厘米。"],
+["第5步：联系整体","整个三角形 ABC 面积＝12×8÷2＝48平方厘米。中点把底边平分，因此两个小三角形面积也相等，各占一半。"]
+]},
+trapezoid:{title:"例题三：梯形分割与面积转化",problem:"梯形上底6厘米、下底12厘米、高8厘米。用辅助线分割，观察三角形与梯形面积关系。",control:"调整上底长度：",steps:[
+["第1步：先看梯形","梯形上底6厘米、下底12厘米、高8厘米。上下底平行，高是两底之间的垂直距离。"],
+["第2步：补上辅助线","从上底端点向下作辅助线，可以把梯形拆成一个长方形和一个三角形（本图用示意分割展示）。"],
+["第3步：分别求面积","长方形部分按长×宽计算，三角形部分按底×高÷2计算，再把两部分相加。"],
+["第4步：使用梯形公式","梯形面积＝(上底＋下底)×高÷2＝(6＋12)×8÷2＝72平方厘米。"],
+["第5步：检查转化","把两个相同梯形拼成平行四边形，底为上底＋下底，高不变；一个梯形正好是拼成图形的一半。"]
+]},
+complement:{title:"例题四：整体减空白求阴影",problem:"长方形长12厘米、宽8厘米，内部有一个三角形空白区。用整体面积减去空白面积，求剩余阴影面积。",control:"改变空白三角形底边：",steps:[
+["第1步：先求整体","长方形面积＝12×8＝96平方厘米。"],
+["第2步：找出空白部分","空白部分是一个三角形，底边可在长方形底边上，高是长方形的宽8厘米。"],
+["第3步：求空白面积","三角形空白面积＝底×高÷2。拖动控制条，底边变化，空白面积随之变化。"],
+["第4步：整体减空白","阴影面积＝长方形面积－空白三角形面积。不要把阴影边界看成新的复杂图形。"],
+["第5步：检查","阴影面积＋空白面积应等于长方形总面积96平方厘米。"]
+]}
+};
+let geoType="diagonal",geoStep=0,geoTimer=null,geoValue=50;
+function geoStop(){if(geoTimer){clearInterval(geoTimer);geoTimer=null;}$("geoPlay").textContent="▶ 自动演示"}
+function geoSvgMarkup(){
+ const v=geoValue/100, x=90+440*v;
+ if(geoType==="diagonal")return `<rect x="90" y="45" width="440" height="280" fill="#eaf2ff" stroke="#344b73" stroke-width="4"/><polygon points="90,45 530,45 530,325" fill="#70b7f5" opacity=".8"/><path d="M90 45L530 325" stroke="#d27d24" stroke-width="4"/><text x="300" y="30" text-anchor="middle" fill="#536684" font-size="17">12 厘米</text><text x="65" y="190" transform="rotate(-90 65 190)" text-anchor="middle" fill="#536684" font-size="17">8 厘米</text><text x="310" y="180" fill="#234e83" font-size="19">阴影三角形</text>`;
+ if(geoType==="midpoint")return `<polygon points="90,55 530,325 90,325" fill="#eef3fc" stroke="#344b73" stroke-width="4"/><polygon points="90,55 90,325 ${x},325" fill="#70b7f5" opacity=".82"/><path d="M90 55L${x} 325" stroke="#d27d24" stroke-width="3"/><circle cx="${x}" cy="325" r="9" fill="#f29d38" stroke="white" stroke-width="2"/><text x="${x}" y="355" text-anchor="middle" fill="#a45d12" font-size="18">M</text><text x="310" y="382" text-anchor="middle" fill="#536684" font-size="16">BC = 12 厘米；高 = 8 厘米</text>`;
+ if(geoType==="trapezoid"){const top=160+200*v;return `<polygon points="${310-top/2},65 ${310+top/2},65 530,325 90,325" fill="#eaf2ff" stroke="#344b73" stroke-width="4"/><path d="M${310-top/2} 65V325 M${310-top/2} 325L${310+top/2} 65" stroke="#d27d24" stroke-width="3" stroke-dasharray="8 5"/><polygon points="${310-top/2},65 ${310-top/2},325 310,325" fill="#70b7f5" opacity=".72"/><text x="310" y="42" text-anchor="middle" fill="#536684" font-size="16">上底示意长度</text><text x="310" y="365" text-anchor="middle" fill="#536684" font-size="16">下底 12 厘米，高 8 厘米</text>`}
+ const bx=90+440*v;return `<rect x="90" y="45" width="440" height="280" fill="#70b7f5" opacity=".82" stroke="#344b73" stroke-width="4"/><polygon points="90,325 ${bx},325 90,45" fill="white" stroke="#d27d24" stroke-width="3"/><text x="365" y="190" fill="#234e83" font-size="19">阴影部分</text><text x="310" y="30" text-anchor="middle" fill="#536684" font-size="17">长方形 12 × 8</text><text x="165" y="260" fill="#a45d12" font-size="16">空白三角形</text>`;
 }
-function stopGeo(){if(geoTimer){clearInterval(geoTimer);geoTimer=null;}$("geoPlay").textContent="▶ 自动演示"}
-function setGeoStep(n){geoStep=Math.max(0,Math.min(geoSteps.length-1,n));updateGeo();if(geoStep===geoSteps.length-1)stopGeo()}
-$("geoPrev").onclick=()=>{stopGeo();setGeoStep(geoStep-1)};
-$("geoNext").onclick=()=>{stopGeo();setGeoStep(geoStep+1)};
-$("geoReplay").onclick=()=>{stopGeo();geoP=6;setGeoStep(0)};
-$("geoStepRange").oninput=e=>{stopGeo();setGeoStep(Number(e.target.value))};
-$("geoPlay").onclick=()=>{if(geoTimer){stopGeo();return}if(geoStep===geoSteps.length-1)setGeoStep(0);$("geoPlay").textContent="⏸ 暂停";geoTimer=setInterval(()=>setGeoStep(geoStep+1),2300)};
-function setGeoPoint(v){geoP=Math.max(0,Math.min(12,Math.round(v*2)/2));updateGeo()}
-$("geoPointRange").oninput=e=>setGeoPoint(Number(e.target.value));
-const geoSvg=$("geoSvg"),geoHandle=$("geoHandle");let dragging=false;
-geoHandle.addEventListener("pointerdown",e=>{dragging=true;geoHandle.setPointerCapture(e.pointerId);e.preventDefault()});
-geoHandle.addEventListener("pointermove",e=>{if(!dragging)return;const pt=geoSvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(geoSvg.getScreenCTM().inverse());setGeoPoint((p.x-90)/440*12)});
-geoHandle.addEventListener("pointerup",()=>dragging=false);geoHandle.addEventListener("pointercancel",()=>dragging=false);
-updateGeo();
-save();view("math");
+function geoRender(){
+ const lesson=geoLessons[geoType],v=geoValue/100;
+ $("geoProblemTitle").textContent=lesson.title;$("geoProblem").textContent=lesson.problem;
+ $("geoStepTitle").textContent=lesson.steps[geoStep][0];$("geoStepText").textContent=lesson.steps[geoStep][1];
+ $("geoStepNum").textContent=(geoStep+1)+" / 5";$("geoStepRange").value=geoStep;
+ $("geoPrev").disabled=geoStep===0;$("geoNext").disabled=geoStep===4;
+ $("geoControlTitle").textContent=lesson.control;$("geoBaseValue").textContent=geoValue+"%";
+ $("geoSvg").innerHTML=geoSvgMarkup();
+ let area;
+ if(geoType==="diagonal")area=48;
+ else if(geoType==="midpoint")area=(12*v)*8/2;
+ else if(geoType==="trapezoid")area=(6+12)*8/2;
+ else area=96-(12*v)*8/2;
+ let formula=geoType==="diagonal"?"12×8÷2＝48平方厘米（沿对角线分割时，两部分等积）":geoType==="midpoint"?"BM＝"+(12*v).toFixed(1)+"厘米；三角形面积＝BM×8÷2＝"+area.toFixed(1)+"平方厘米":geoType==="trapezoid"?"梯形面积＝(上底＋下底)×高÷2；示例数值：(6＋12)×8÷2＝72平方厘米":"空白三角形底＝"+(12*v).toFixed(1)+"厘米；阴影面积＝96－"+((12*v)*8/2).toFixed(1)+"＝"+area.toFixed(1)+"平方厘米";
+ $("geoCalc").textContent=formula;
+}
+function geoSetStep(n){geoStep=Math.max(0,Math.min(4,n));geoRender();if(geoStep===4)geoStop()}
+$("geoType").onchange=e=>{geoStop();geoType=e.target.value;geoStep=0;geoValue=geoType==="midpoint"?50:geoValue;$("geoPointRange").value=geoValue;geoRender()};
+$("geoPrev").onclick=()=>{geoStop();geoSetStep(geoStep-1)};
+$("geoNext").onclick=()=>{geoStop();geoSetStep(geoStep+1)};
+$("geoReplay").onclick=()=>{geoStop();geoStep=0;geoValue=50;$("geoPointRange").value=50;geoRender()};
+$("geoStepRange").oninput=e=>{geoStop();geoSetStep(Number(e.target.value))};
+$("geoPlay").onclick=()=>{if(geoTimer){geoStop();return}if(geoStep===4)geoSetStep(0);$("geoPlay").textContent="⏸ 暂停";geoTimer=setInterval(()=>geoSetStep(geoStep+1),2500)};
+$("geoPointRange").oninput=e=>{geoValue=Number(e.target.value);geoRender()};
+$("geoPointRange").value=geoValue;geoRender();
+
 </script></body></html>
