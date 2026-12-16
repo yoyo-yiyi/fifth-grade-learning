@@ -157,8 +157,8 @@ let geoType="diagonal",geoStep=0,geoTimer=null,geoValue=50;
 function geoStop(){if(geoTimer){clearInterval(geoTimer);geoTimer=null;}$("geoPlay").textContent="▶ 自动演示"}
 function geoSvgMarkup(){
  const v=geoValue/100, x=90+440*v;
- if(geoType==="diagonal")return `<rect x="90" y="45" width="440" height="280" fill="#eaf2ff" stroke="#344b73" stroke-width="4"/><polygon points="90,45 530,45 530,325" fill="#70b7f5" opacity=".8"/><path d="M90 45L530 325" stroke="#d27d24" stroke-width="4"/><text x="300" y="30" text-anchor="middle" fill="#536684" font-size="17">12 厘米</text><text x="65" y="190" transform="rotate(-90 65 190)" text-anchor="middle" fill="#536684" font-size="17">8 厘米</text><text x="310" y="180" fill="#234e83" font-size="19">阴影三角形</text>`;
- if(geoType==="midpoint")return `<polygon points="90,55 530,325 90,325" fill="#eef3fc" stroke="#344b73" stroke-width="4"/><polygon points="90,55 90,325 ${x},325" fill="#70b7f5" opacity=".82"/><path d="M90 55L${x} 325" stroke="#d27d24" stroke-width="3"/><circle cx="${x}" cy="325" r="9" fill="#f29d38" stroke="white" stroke-width="2"/><text x="${x}" y="355" text-anchor="middle" fill="#a45d12" font-size="18">M</text><text x="310" y="382" text-anchor="middle" fill="#536684" font-size="16">BC = 12 厘米；高 = 8 厘米</text>`;
+ if(geoType==="diagonal")return `<rect x="90" y="45" width="440" height="280" fill="#eaf2ff" stroke="#344b73" stroke-width="4"/><polygon points="90,45 530,45 ${x},325" fill="#70b7f5" opacity=".8"/><path d="M90 45L${x} 325" stroke="#d27d24" stroke-width="4"/><circle cx="${x}" cy="325" r="9" fill="#f29d38" stroke="white" stroke-width="2"/><text x="300" y="30" text-anchor="middle" fill="#536684" font-size="17">12 厘米</text><text x="65" y="190" transform="rotate(-90 65 190)" text-anchor="middle" fill="#536684" font-size="17">8 厘米</text><text x="310" y="180" fill="#234e83" font-size="19">阴影三角形</text>`;
+ if(geoType==="midpoint")return `<polygon points="90,55 530,325 90,325" fill="#eef3fc" stroke="#344b73" stroke-width="4"/><polygon points="90,55 530,325 ${x},325" fill="#70b7f5" opacity=".82"/><path d="M90 55L${x} 325" stroke="#d27d24" stroke-width="3"/><circle cx="${x}" cy="325" r="9" fill="#f29d38" stroke="white" stroke-width="2"/><text x="${x}" y="355" text-anchor="middle" fill="#a45d12" font-size="18">M</text><text x="310" y="382" text-anchor="middle" fill="#536684" font-size="16">BC = 12 厘米；高 = 8 厘米</text>`;
  if(geoType==="trapezoid"){const top=160+200*v;return `<polygon points="${310-top/2},65 ${310+top/2},65 530,325 90,325" fill="#eaf2ff" stroke="#344b73" stroke-width="4"/><path d="M${310-top/2} 65V325 M${310-top/2} 325L${310+top/2} 65" stroke="#d27d24" stroke-width="3" stroke-dasharray="8 5"/><polygon points="${310-top/2},65 ${310-top/2},325 310,325" fill="#70b7f5" opacity=".72"/><text x="310" y="42" text-anchor="middle" fill="#536684" font-size="16">上底示意长度</text><text x="310" y="365" text-anchor="middle" fill="#536684" font-size="16">下底 12 厘米，高 8 厘米</text>`}
  const bx=90+440*v;return `<rect x="90" y="45" width="440" height="280" fill="#70b7f5" opacity=".82" stroke="#344b73" stroke-width="4"/><polygon points="90,325 ${bx},325 90,45" fill="white" stroke="#d27d24" stroke-width="3"/><text x="365" y="190" fill="#234e83" font-size="19">阴影部分</text><text x="310" y="30" text-anchor="middle" fill="#536684" font-size="17">长方形 12 × 8</text><text x="165" y="260" fill="#a45d12" font-size="16">空白三角形</text>`;
 }
@@ -172,10 +172,10 @@ function geoRender(){
  $("geoSvg").innerHTML=geoSvgMarkup();
  let area;
  if(geoType==="diagonal")area=48;
- else if(geoType==="midpoint")area=(12*v)*8/2;
- else if(geoType==="trapezoid")area=(6+12)*8/2;
+ else if(geoType==="midpoint")area=(12*(1-v))*8/2;
+ else if(geoType==="trapezoid")area=((4+4*v)+12)*8/2;
  else area=96-(12*v)*8/2;
- let formula=geoType==="diagonal"?"12×8÷2＝48平方厘米（沿对角线分割时，两部分等积）":geoType==="midpoint"?"BM＝"+(12*v).toFixed(1)+"厘米；三角形面积＝BM×8÷2＝"+area.toFixed(1)+"平方厘米":geoType==="trapezoid"?"梯形面积＝(上底＋下底)×高÷2；示例数值：(6＋12)×8÷2＝72平方厘米":"空白三角形底＝"+(12*v).toFixed(1)+"厘米；阴影面积＝96－"+((12*v)*8/2).toFixed(1)+"＝"+area.toFixed(1)+"平方厘米";
+ let formula=geoType==="diagonal"?"12×8÷2＝48平方厘米（沿对角线分割时，两部分等积）":geoType==="midpoint"?"BM＝"+(12*(1-v)).toFixed(1)+"厘米；三角形面积＝BM×8÷2＝"+area.toFixed(1)+"平方厘米":geoType==="trapezoid"?"梯形面积＝(上底＋下底)×高÷2；当前上底约"+(4+4*v).toFixed(1)+"厘米，面积＝("+(4+4*v).toFixed(1)+"＋12)×8÷2＝"+area.toFixed(1)+"平方厘米":"空白三角形底＝"+(12*v).toFixed(1)+"厘米；阴影面积＝96－"+((12*v)*8/2).toFixed(1)+"＝"+area.toFixed(1)+"平方厘米";
  $("geoCalc").textContent=formula;
 }
 function geoSetStep(n){geoStep=Math.max(0,Math.min(4,n));geoRender();if(geoStep===4)geoStop()}
