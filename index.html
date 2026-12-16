@@ -88,7 +88,7 @@ q("e6","介词","提高","The book is ___ the table.",["in","on","at","to"],1,"�
 {w:"usually",m:"通常",ex:"I usually get up at seven. 我通常七点起床。",p:"u-su-al-ly"}
 ]};
 const olympSet=olymp;
-let section="math",unit="小数乘法",items=[],index=0,selected=null,locked=false,engType="填空";
+let section="math",unit="上册",items=[],index=0,selected=null,locked=false,engType="填空";
 let stats=JSON.parse(localStorage.g5statsV2||'{"stars":0,"coins":0,"done":0,"right":0}');
 let records=JSON.parse(localStorage.g5recordsV2||"[]");
 const $=id=>document.getElementById(id);
@@ -97,7 +97,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function allItems(){if(section==="math")return math[unit]||[];if(section==="olym")return olympSet.filter(x=>x.unit===unit);if(section==="en")return english[engType]||[];return []}
 function filters(){let arr=section==="math"?Object.keys(math):section==="olym"?[...new Set(olympSet.map(x=>x.unit))]:Object.keys(english);$("filters").innerHTML=arr.map((x,i)=>'<button data-unit="'+esc(x)+'" class="'+(x===unit?"on":"")+'">'+x+'</button>').join("")}
 function setItems(){items=allItems();index=0;draw()}
-function draw(){let q=items[index];selected=null;locked=false;$("fb").className="feedback hidden";$("next").disabled=true;$("next").textContent="提交答案";$("diagram").innerHTML=q?.diagram||"";$("count").textContent=q?"第 "+(index+1)+" / "+items.length+" 题 · "+(q.level||"词汇练习"):"本分类内容正在扩充";$("prompt").textContent=q?.text||q?.w||"本组练习完成";$("answerArea").innerHTML="";if(!q){$("fb").className="feedback";$("fb").textContent="本组练习完成！可以切换其他单元继续。";return}
+function draw(){let q=items[index];selected=null;locked=false;$("fb").className="feedback hidden";$("next").disabled=true;$("next").textContent="提交答案";$("diagram").innerHTML=q?.diagram||"";$("count").textContent=q?"第 "+(index+1)+" / "+items.length+" 题 · "+(q.unit||q.level||"词汇练习")+" · "+(q.level||""):"本分类内容正在扩充";$("prompt").textContent=q?.text||q?.w||"本组练习完成";$("answerArea").innerHTML="";if(!q){$("fb").className="feedback";$("fb").textContent="本组练习完成！可以切换其他单元继续。";return}
 if(q.opts){let box=document.createElement("div");box.className="opts";q.opts.forEach((v,n)=>{let b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+n)+". "+v;b.onclick=()=>choose(n);box.appendChild(b)});$("answerArea").appendChild(box)}
 else if(section==="en"&&engType==="填空"){let inp=document.createElement("input");inp.className="input";inp.id="fill";inp.placeholder="在这里填写英文答案";inp.autocomplete="off";$("answerArea").appendChild(inp);inp.addEventListener("input",()=>{$("next").disabled=!inp.value.trim()})}
 else if(section==="en"&&engType==="背单词"){$("answerArea").innerHTML='<div class="word">'+esc(q.w)+'</div><p>音节提示：'+esc(q.p)+'</p><p>中文意思：'+esc(q.m)+'</p><p>'+esc(q.ex)+'</p><button class="primary" id="known">我记住了</button>'; $("known").onclick=()=>{selected=0;advance()}}
@@ -118,7 +118,7 @@ $("fb").className="feedback";$("fb").textContent=section==="en"&&engType==="背�
 "+q.m+"
 "+q.ex:explanation(q,answer,ok);$("next").textContent=index===items.length-1?"完成本组":"下一题";$("next").disabled=false;
 }else{if(index<items.length-1){index++;draw()}else{$("prompt").textContent="🎉 本组完成！";$("answerArea").innerHTML="";$("fb").className="feedback";$("fb").textContent="可以切换其他单元继续练习。";$("next").disabled=true;$("next").textContent="已完成"}}}
-function view(v){section=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));["practice","records","wrong","geo"].forEach(id=>$(id).classList.toggle("hidden",id!==(v==="records"?"records":v==="wrong"?"wrong":v==="geo"?"geo":"practice")));if(v==="math"){unit="小数乘法";$("title").textContent="人教版五年级数学";filters();setItems()}else if(v==="olym"){unit=olymSet[0].unit;$("title").textContent="奥数思维训练";filters();setItems()}else if(v==="en"){unit="填空";engType="填空";$("title").textContent="新概念英语第一册";filters();setItems()}else if(v==="records")renderRecords();else if(v==="wrong")renderWrong()}
+function view(v){section=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));["practice","records","wrong","geo"].forEach(id=>$(id).classList.toggle("hidden",id!==(v==="records"?"records":v==="wrong"?"wrong":v==="geo"?"geo":"practice")));if(v==="math"){unit="上册";$("title").textContent="人教版五年级数学";filters();setItems()}else if(v==="olym"){unit=olymSet[0].unit;$("title").textContent="奥数思维训练";filters();setItems()}else if(v==="en"){unit="填空";engType="填空";$("title").textContent="新概念英语第一册";filters();setItems()}else if(v==="records")renderRecords();else if(v==="wrong")renderWrong()}
 $("tabs").onclick=e=>{let b=e.target.closest("[data-v]");if(b)view(b.dataset.v)};
 $("filters").onclick=e=>{let b=e.target.closest("[data-unit]");if(!b)return;unit=b.dataset.unit;if(section==="en")engType=unit;filters();if(section==="en"&&unit==="背单词"){items=english["背单词"].map(w=>({w:w.w,p:w.p,m:w.m,ex:w.ex,unit:"背单词"}));index=0;draw()}else setItems()};
 $("next").onclick=advance;$("restart").onclick=()=>{index=0;draw()};
