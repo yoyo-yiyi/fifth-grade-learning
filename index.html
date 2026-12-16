@@ -105,15 +105,7 @@ else if(section==="en"&&engType==="填空"){let inp=document.createElement("inpu
 else if(section==="en"&&engType==="背单词"){$("answerArea").innerHTML='<div class="word">'+esc(q.w)+'</div><p>音节提示：'+esc(q.p)+'</p><p>中文意思：'+esc(q.m)+'</p><p>'+esc(q.ex)+'</p><button class="primary" id="known">我记住了</button>'; $("known").onclick=()=>{selected=0;advance()}}
 }
 function choose(n){if(locked)return;selected=n;[...$("answerArea").querySelectorAll(".opt")].forEach((b,j)=>b.classList.toggle("sel",j===n));$("next").disabled=false}
-function explanation(q,answer,correct){return (correct?"答对了！⭐":"再仔细看看，这道题答错了。")+"
-正确答案："+answer+"
-
-【解题思路】
-"+q.explain+"
-
-【知识点】"+(q.unit||"英语基础")+"
-
-【学习提醒】先说清楚题目问什么，再列式或判断；最后检查单位、运算顺序和答案是否合理。"}
+function explanation(q,answer,correct){return (correct?"答对了！⭐":"再仔细看看，这道题答错了。")+"\n正确答案："+answer+"\n\n【解题思路】\n"+q.explain+"\n\n【知识点】"+(q.unit||"英语基础")+"\n\n【学习提醒】先说清楚题目问什么，再列式或判断；最后检查单位、运算顺序和答案是否合理。"}
 function advance(){let q=items[index];if(!q)return;if(!locked){let response;if(q.opts){if(selected===null)return;response=q.opts[selected]}else if(section==="en"&&engType==="填空"){response=$("fill").value.trim();if(!response)return}else response="已完成背诵";let answer=q.opts?q.opts[q.ans]:q.a;let ok=q.opts?selected===q.ans:section==="en"&&engType==="填空"?response.toLowerCase()===String(q.a).toLowerCase():true;locked=true;stats.done++;if(ok){stats.right++;stats.stars++;stats.coins+=5}let rec={time:new Date().toLocaleString(),subject:section==="math"?"数学"+(unit):section==="olym"?"奥数·"+unit:"新概念英语·"+engType,question:q.text||q.w,response,answer,correct:ok,explain:q.explain||q.e||q.m,unit:q.unit||unit};records.unshift(rec);save();if(q.opts){[...$("answerArea").querySelectorAll(".opt")].forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add("ok");if(j===selected&&!ok)b.classList.add("no")})}
 $("fb").className="feedback";$("fb").textContent=section==="en"&&engType==="背单词"?"已完成本词记忆！
 
