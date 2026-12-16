@@ -89,8 +89,10 @@ q("e6","介词","提高","The book is ___ the table.",["in","on","at","to"],1,"�
 ]};
 const olympSet=olymp;
 let section="math",unit="上册",items=[],index=0,selected=null,locked=false,engType="填空";
-let stats=JSON.parse(localStorage.g5statsV2||'{"stars":0,"coins":0,"done":0,"right":0}');
-let records=JSON.parse(localStorage.g5recordsV2||"[]");
+let oldStats=JSON.parse(localStorage.g5stats||'{"stars":0,"coins":0,"done":0,"right":0}');
+let stats=JSON.parse(localStorage.g5statsV2||JSON.stringify(oldStats));
+let oldWrong=JSON.parse(localStorage.g5wrong||"[]");
+let records=JSON.parse(localStorage.g5recordsV2||JSON.stringify(oldWrong.map(w=>({time:"旧版错题记录",subject:"旧版错题·"+(w.t||"练习"),question:w.q,response:w.chosen,answer:w.answer,correct:false,explain:w.e,unit:w.t||"错题复习"}))));
 const $=id=>document.getElementById(id);
 function save(){localStorage.g5statsV2=JSON.stringify(stats);localStorage.g5recordsV2=JSON.stringify(records);$("stars").textContent=stats.stars;$("coins").textContent=stats.coins;$("done").textContent=stats.done;$("rate").textContent=stats.done?Math.round(stats.right/stats.done*100)+"%":"—"}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
