@@ -1,27 +1,131 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4778e8"><title>五年级学习乐园·进阶版</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:#26324b;font-family:system-ui,"Microsoft YaHei",sans-serif}header{padding:22px max(16px,calc((100% - 1000px)/2));background:linear-gradient(120deg,#4778e8,#8062d9);color:white}h1{font-size:25px;margin:0 0 6px}main{max-width:1000px;margin:18px auto;padding:0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.card,.panel{background:white;padding:15px;border-radius:15px;box-shadow:0 4px 18px #26324b10}.stats b{display:block;font-size:23px;color:#4778e8}.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0;padding-bottom:7px}.tabs button,button{border:0;border-radius:10px;padding:12px 15px;font-weight:650;cursor:pointer;min-height:44px}.tabs button{white-space:nowrap;background:#e8edfb;color:#40527b}.tabs .on,.primary{background:#4778e8;color:white}.muted{color:#6c7890;font-size:14px;line-height:1.7}.question{margin-top:12px;padding:16px;border-radius:14px;background:#fff}.question h2{font-size:19px;line-height:1.6}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{background:#f1f4fb;text-align:left;color:#26324b}.opt.sel{outline:2px solid #4778e8}.opt.ok{background:#e5f7ef}.opt.no{background:#fff0f1}.feedback{white-space:pre-line;background:#f1f5fc;border-radius:10px;padding:13px;margin-top:12px;line-height:1.7}.hidden{display:none!important}.row{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}.row button{flex:1}.secondary{background:#edf1fb;color:#40527b}.lesson{padding:13px;background:#f5f7fd;border-radius:10px;margin:10px 0;line-height:1.75}.diagram{max-width:100%;overflow:auto;text-align:center}.diagram svg{width:100%;max-height:300px}.item{border-bottom:1px solid #eee;padding:12px 0;line-height:1.7}footer{text-align:center;color:#8792a7;padding:25px;font-size:12px}@media(max-width:650px){header{padding:19px 15px}h1{font-size:21px}.stats{grid-template-columns:repeat(2,1fr)}.opts{grid-template-columns:1fr}.question{padding:12px}.question h2{font-size:17px}.row button{flex-basis:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><header><h1>🌟 五年级学习乐园 · 进阶版</h1><div>数学基础 · 奥数思维 · 几何阴影面积 · 新概念英语基础训练</div></header><main>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4778e8"><title>五年级学习乐园·升级版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:#26324b;font-family:system-ui,"Microsoft YaHei",sans-serif}header{padding:22px max(16px,calc((100% - 1100px)/2));background:linear-gradient(120deg,#4778e8,#8062d9);color:white}h1{margin:0 0 6px;font-size:25px}main{max-width:1100px;margin:18px auto;padding:0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.card,.panel{background:white;padding:15px;border-radius:15px;box-shadow:0 4px 18px #26324b10}.stats b{display:block;font-size:22px;color:#4778e8}.tabs,.subtabs{display:flex;gap:8px;overflow:auto;margin:14px 0;padding-bottom:7px}.tabs button,.subtabs button,button{border:0;border-radius:10px;padding:11px 14px;font-weight:650;cursor:pointer;min-height:42px}.tabs button{white-space:nowrap;background:#e8edfb;color:#40527b}.tabs .on,.subtabs .on,.primary{background:#4778e8;color:white}.subtabs button{background:#edf1fb;color:#40527b;white-space:nowrap}.muted{color:#6c7890;font-size:14px;line-height:1.7}.question{margin-top:12px;padding:16px;border-radius:14px;background:#fff}.question h2{font-size:19px;line-height:1.6}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{background:#f1f4fb;text-align:left;color:#26324b}.opt.sel{outline:2px solid #4778e8}.opt.ok{background:#e5f7ef}.opt.no{background:#fff0f1}.feedback{white-space:pre-line;background:#f1f5fc;border-radius:10px;padding:13px;margin-top:12px;line-height:1.8}.hidden{display:none!important}.row{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}.row button{flex:1}.secondary{background:#edf1fb;color:#40527b}.lesson,.record{padding:13px;background:#f5f7fd;border-radius:10px;margin:10px 0;line-height:1.8}.diagram{max-width:100%;overflow:auto;text-align:center;margin:10px 0}.diagram svg{width:100%;max-height:330px}.record{border:1px solid #e7ebf5}.tag{display:inline-block;background:#e9efff;color:#3f5eaa;padding:3px 8px;border-radius:20px;font-size:12px;margin:2px}.correct{color:#16865b}.wrong{color:#d34e61}.word{font-size:22px;font-weight:750;color:#355cb3}.input{padding:11px;border:1px solid #cbd5e8;border-radius:9px;font-size:16px;width:100%;max-width:420px}.small{font-size:13px;color:#7b879d}footer{text-align:center;color:#8792a7;padding:25px;font-size:12px}
+@media(max-width:650px){header{padding:19px 15px}h1{font-size:21px}.stats{grid-template-columns:repeat(2,1fr)}.opts{grid-template-columns:1fr}.question{padding:12px}.question h2{font-size:17px}.row button{flex-basis:100%}}
+</style></head><body>
+<header><h1>🌟 五年级学习乐园 · 升级版</h1><div>人教版五年级数学上下册 · 新概念英语第一册 · 奥数思维 · 几何动态演示</div></header>
+<main>
 <div class="stats"><div class="card">⭐ 星星<b id="stars">0</b></div><div class="card">🪙 金币<b id="coins">0</b></div><div class="card">📘 已答题<b id="done">0</b></div><div class="card">🎯 正确率<b id="rate">—</b></div></div>
-<nav class="tabs" id="tabs"><button class="on" data-v="math">🔢 数学基础</button><button data-v="olym">🧠 奥数思维</button><button data-v="geo">📐 几何专题</button><button data-v="en">🇬🇧 英语训练</button><button data-v="review">📝 错题讲解</button><button data-v="guide">💡 几何方法</button></nav>
-<section id="practice" class="panel"><h2 id="title">数学基础练习</h2><p class="muted" id="desc">答题后显示分步骤讲解，错题自动保存。</p><div class="muted" id="count"></div><article class="question"><div class="diagram" id="diagram"></div><h2 id="prompt"></h2><div class="opts" id="opts"></div><div class="feedback hidden" id="fb"></div><div class="row"><button class="secondary" id="restart">重新开始</button><button class="primary" id="next" disabled>提交答案</button></div></article></section>
-<section id="review" class="panel hidden"><h2>错题本</h2><p class="muted">建议先让孩子自己讲一遍思路，再看解析。</p><div id="wronglist"></div><button class="secondary" id="clear">清空错题本</button></section>
-<section id="guide" class="panel hidden"><h2>📐 几何图形：阴影面积怎么想？</h2><div class="lesson"><b>第一步：先找整体。</b><br>长方形面积＝长×宽；正方形面积＝边长×边长。</div><div class="lesson"><b>第二步：整体减空白。</b><br>阴影不规则时，先算整个大图形，再减去不属于阴影的部分。</div><div class="lesson"><b>第三步：割补、平移。</b><br>把图形分成简单的长方形和三角形。平移不会改变图形本身的面积。</div><div class="lesson"><b>第四步：公式和单位。</b><br>三角形面积＝底×高÷2；平行四边形面积＝底×高；梯形面积＝(上底+下底)×高÷2。面积单位要写平方厘米等。</div><h3>示范：整体减空白</h3><div class="diagram"><svg viewBox="0 0 440 180"><rect x="45" y="12" width="350" height="140" fill="#dce7ff" stroke="#334b78" stroke-width="3"/><rect x="220" y="12" width="175" height="70" fill="white" stroke="#334b78" stroke-width="2"/><text x="130" y="100" text-anchor="middle" font-size="17">阴影</text><text x="300" y="55" text-anchor="middle" font-size="15">空白</text></svg></div><p class="muted">大长方形12×6＝72平方厘米；空白6×3＝18平方厘米；阴影＝72－18＝54平方厘米。课堂“拉窗帘”题需要结合原图尺寸判断，欢迎上传完整题目照片，我可以逐步讲解。</p></section>
-</main><footer>原创练习；英语题为初级语法和句型训练，并非新概念英语教材原题。学习记录保存在当前设备浏览器中，不会自动跨设备同步。</footer>
+<nav class="tabs" id="tabs"><button class="on" data-v="math">🔢 数学上下册</button><button data-v="en">🇬🇧 新概念英语1</button><button data-v="olym">🧠 奥数思维</button><button data-v="geo">📐 几何动画课堂</button><button data-v="records">📚 全部答题记录</button><button data-v="wrong">❗错题本</button></nav>
+<section id="practice" class="panel"><h2 id="title">人教版数学练习</h2><p class="muted" id="desc">按教材册别和单元练习。提交后可随时查看答案与完整解析。</p><div class="subtabs" id="filters"></div><div class="muted" id="count"></div><article class="question"><div class="diagram" id="diagram"></div><h2 id="prompt"></h2><div id="answerArea"></div><div class="feedback hidden" id="fb"></div><div class="row"><button class="secondary" id="restart">重新开始本单元</button><button class="primary" id="next" disabled>提交答案</button></div></article></section>
+<section id="records" class="panel hidden"><h2>📚 全部答题记录</h2><p class="muted">每次作答都会保存，包括答对和答错的题。点击“查看解析”可以复习完整过程。</p><div id="recordList"></div></section>
+<section id="wrong" class="panel hidden"><h2>❗错题本</h2><p class="muted">错题会一直保留，重新练会也不会自动删除，方便回头巩固。</p><div id="wrongList"></div><button class="secondary" id="clearWrong">清空错题本</button></section>
+<section id="geo" class="panel hidden"><h2>📐 几何动态课堂：拉窗帘与阴影面积</h2><p class="muted">拖动滑块，观察窗帘移动后露出的区域。重点理解：移动改变位置，露出/遮挡的面积随之变化；求阴影面积时先看整体，再减去被遮挡部分。</p>
+<div class="lesson"><b>情境：</b>窗户是一个长方形，窗帘从左向右拉动。蓝色表示窗户，紫色表示窗帘，黄色表示露出的部分。</div>
+<div class="diagram"><svg id="curtainSvg" viewBox="0 0 620 300" role="img" aria-label="拉窗帘动态面积示意图"><defs><clipPath id="winClip"><rect x="70" y="35" width="480" height="205"/></clipPath></defs><rect x="70" y="35" width="480" height="205" rx="3" fill="#dbeafe" stroke="#334b78" stroke-width="5"/><g id="glass" clip-path="url(#winClip)"><rect x="70" y="35" width="480" height="205" fill="#dbeafe"/><path d="M70 137H550 M310 35V240" stroke="#fff" stroke-width="5"/></g><rect id="curtain" x="70" y="35" width="240" height="205" fill="#9274d8" opacity=".92"/><path id="folds" d="M95 35V240 M125 35V240 M155 35V240 M185 35V240 M215 35V240 M245 35V240 M275 35V240" stroke="#d9ccff" stroke-width="3" opacity=".9"/><text x="310" y="275" font-size="16" text-anchor="middle" fill="#334b78">窗户宽度示意：480（单位长度）</text><text id="exposedLabel" x="430" y="65" font-size="17" text-anchor="middle" fill="#8a5b00">露出部分</text></svg></div>
+<label for="curtainRange"><b>拉动窗帘：</b> <span id="rangeValue">遮住 50%</span></label><input id="curtainRange" type="range" min="0" max="100" value="50" style="width:100%">
+<div class="lesson" id="curtainExplain">窗帘遮住一半，露出一半。若窗户高为 6 分米、宽为 12 分米，露出面积＝12×6×50%＝36平方分米。</div>
+<h3>课堂例题</h3><div class="lesson"><b>题目：</b>一扇长12分米、宽6分米的窗户，窗帘拉开后遮住窗户的三分之一，露出的面积是多少？<br><b>第一步：</b>先求窗户总面积：12×6＝72（平方分米）。<br><b>第二步：</b>窗帘遮住三分之一，露出的是 1－1/3＝2/3。<br><b>第三步：</b>露出面积：72×2/3＝48（平方分米）。<br><b>检验：</b>遮挡面积24，露出48，24＋48＝72，等于整扇窗户面积。</div>
+<p class="small">此动画为原创教学示意，不是对抖音视频的复制。若要严格复现“可视数理”的某一道拉窗帘题，请把视频链接或题目截图发来，我会按原题尺寸和图形制作对应动画。</p></section>
+</main><footer>原创练习题，按教材知识点编排，不复制教材或教辅原题。学习记录保存在当前设备浏览器中。</footer>
 <script>
-const Q=(q,o,a,e,t,s="")=>({q,o,a,e,t,s});
-const sets={
-math:[Q("3/4＋1/4＝？",["1/2","1","1 1/4","3/8"],1,"同分母分数相加，分母不变，分子3＋1＝4；4/4＝1。","分数加法"),Q("2.5＋1.75＝？",["3.25","4.25","4.75","3.75"],1,"小数点对齐：2.50＋1.75＝4.25。","小数运算"),Q("48÷6×2＝？",["4","16","24","8"],1,"乘除同级，从左往右：48÷6＝8，8×2＝16。","运算顺序"),Q("长8厘米、宽5厘米的长方形周长是多少？",["13厘米","26厘米","40平方厘米","80厘米"],1,"周长＝(长＋宽)×2＝(8＋5)×2＝26厘米。","周长"),Q("边长7厘米的正方形面积是多少？",["28平方厘米","49平方厘米","14平方厘米","49厘米"],1,"面积＝边长×边长＝7×7＝49平方厘米。","正方形面积")],
-olym:[Q("数列2、5、8、11……第10个数是多少？",["27","29","30","32"],1,"每次增加3。第10个数＝2＋(10－1)×3＝29。","找规律"),Q("鸡兔同笼，共8个头、22条腿，兔有几只？",["2","3","4","5"],1,"假设全是鸡有16条腿，少算6条；每只兔比鸡多2条腿，所以兔有6÷2＝3只。","假设法"),Q("1/4＋1/3＝？",["2/7","7/12","1/2","3/7"],1,"通分：1/4＝3/12，1/3＝4/12；相加得7/12。","通分"),Q("数字1、2、3组成不重复的两位数，共几个？",["3","4","6","9"],2,"十位3种选法，个位剩2种，3×2＝6个。","枚举")],
-geo:[Q("长12厘米、宽6厘米的窗户，遮住右上角6×3厘米部分，阴影面积？",["36平方厘米","48平方厘米","54平方厘米","72平方厘米"],2,"①整体面积12×6＝72。②遮挡面积6×3＝18。③阴影＝72－18＝54平方厘米。先整体后减空白。","阴影面积",'<svg viewBox="0 0 440 190"><rect x="55" y="18" width="330" height="140" fill="#dce7ff" stroke="#334b78" stroke-width="3"/><rect x="220" y="18" width="165" height="70" fill="white" stroke="#334b78" stroke-width="2"/><text x="135" y="100" font-size="17" text-anchor="middle">阴影</text><text x="300" y="60" font-size="15" text-anchor="middle">遮住</text></svg>'),Q("大正方形边长10厘米，小正方形边长4厘米，剩余面积？",["16","64","84","100"],2,"大正方形100平方厘米；小正方形16平方厘米；剩余100－16＝84平方厘米。","整体减空白"),Q("三角形底8厘米、高5厘米，面积？",["13","20","40","26"],1,"三角形面积＝底×高÷2＝8×5÷2＝20平方厘米。","三角形"),Q("平行四边形底9厘米、高4厘米，面积？",["13","18","36","72"],2,"平行四边形面积＝底×高＝9×4＝36平方厘米。","平行四边形"),Q("梯形上底4、下底8、高5厘米，面积？",["30","60","40","20"],0,"梯形面积＝(上底＋下底)×高÷2＝(4＋8)×5÷2＝30平方厘米。","梯形"),Q("窗帘布向右平移3厘米，窗帘布本身面积怎样变化？",["变大","变小","不变","无法判断"],2,"平移只改变位置，不改变形状和大小，所以窗帘布本身面积不变。","平移")],
-en:[Q("She ___ a student.",["am","is","are","be"],1,"She是第三人称单数，be动词用is。","Be动词"),Q("child的复数是？",["childs","childes","children","childrens"],2,"child是不规则复数，写作children。","名词复数"),Q("I usually ___ breakfast at seven.",["have","has","having","had"],0,"主语I搭配动词原形have。","一般现在时"),Q("early的反义词是？",["fast","late","easy","near"],1,"early是早，late是晚。","词汇"),Q("There ___ two books on the desk.",["is","am","are","be"],2,"two books是复数，所以用There are。","There be")]
-};
-const names={math:"🔢 数学基础",olym:"🧠 奥数思维",geo:"📐 几何专题",en:"🇬🇧 新概念英语基础训练"};let group="math",i=0,pick=null,locked=false;
-let st=JSON.parse(localStorage.g5stats||'{"stars":0,"coins":0,"done":0,"right":0}'),wrong=JSON.parse(localStorage.g5wrong||"[]");
-const $=x=>document.getElementById(x);function save(){localStorage.g5stats=JSON.stringify(st);localStorage.g5wrong=JSON.stringify(wrong);$("stars").textContent=st.stars;$("coins").textContent=st.coins;$("done").textContent=st.done;$("rate").textContent=st.done?Math.round(st.right/st.done*100)+"%":"—"}
-function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function draw(){let q=sets[group][i];pick=null;locked=false;$("title").textContent=names[group]+"练习";$("desc").textContent="每道题都有讲解；答错后自动收录错题本。";$("count").textContent="第"+(i+1)+" / "+sets[group].length+"题 · "+q.t;$("prompt").textContent=q.q;$("diagram").innerHTML=q.s;$("opts").innerHTML="";q.o.forEach((v,n)=>{let b=document.createElement("button");b.className="opt";b.textContent=""+String.fromCharCode(65+n)+". "+v;b.onclick=()=>{if(!locked){pick=n;[...$("opts").children].forEach((x,j)=>x.classList.toggle("sel",j===n));$("next").disabled=false}};$("opts").appendChild(b)});$("fb").className="feedback hidden";$("next").disabled=true;$("next").textContent="提交答案"}
-function advance(){let q=sets[group][i];if(!locked){if(pick===null)return;locked=true;let ok=pick===q.a;st.done++;if(ok){st.right++;st.stars++;st.coins+=5}else wrong.unshift({q:q.q,chosen:q.o[pick],answer:q.o[q.a],e:q.e,t:q.t});save();[...$("opts").children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");if(j===pick&&!ok)b.classList.add("no")});$("fb").className="feedback";$("fb").textContent=(ok?"🎉 答对了！+1星、+5金币。":"正确答案："+q.o[q.a])+"\n\n【讲解】\n"+q.e;$("next").textContent=i===sets[group].length-1?"完成本组":"下一题"}else if(i<sets[group].length-1){i++;draw()}else{$("prompt").textContent="🎉 本组完成！";$("opts").innerHTML="";$("fb").className="feedback";$("fb").textContent="太棒了！可以切换其他专题继续练习。";$("next").disabled=true;$("next").textContent="已完成"}}
-function view(v){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$("practice").classList.toggle("hidden",!sets[v]);$("review").classList.toggle("hidden",v!=="review");$("guide").classList.toggle("hidden",v!=="guide");if(sets[v]){group=v;i=0;draw()}if(v==="review")review()}
-function review(){$("wronglist").innerHTML=wrong.length?wrong.map((w,n)=>'<div class="item"><b>'+ (n+1)+'. '+esc(w.q)+'</b><br><span style="color:#d95764">你的答案：'+esc(w.chosen)+'</span><br><span style="color:#209b70">正确答案：'+esc(w.answer)+'</span><div class="feedback">'+esc(w.e)+'</div></div>').join(""):'<p class="muted">目前没有错题。答错的题会自动保存在这里。</p>'}
-$("tabs").onclick=e=>{let b=e.target.closest("button[data-v]");if(b)view(b.dataset.v)};$("next").onclick=advance;$("restart").onclick=()=>{i=0;draw()};$("clear").onclick=()=>{if(confirm("确定清空错题本？")){wrong=[];localStorage.g5wrong="[]";review()}};save();draw();
+const q=(id,unit,level,text,opts,ans,explain,type="choice",diagram="")=>({id,unit,level,text,opts,ans,explain,type,diagram});
+const math={
+"上册":[
+q("u1a","小数乘法","提高","一个数是 2.4 的 1.5 倍，另一个数是 2.4 的 0.8 倍，两个积相差多少？",["1.68","2.4","3.6","0.72"],0,"①先分别求积：2.4×1.5＝3.6。②2.4×0.8＝1.92。③求差：3.6－1.92＝1.68。也可以利用乘法分配律：(1.5－0.8)×2.4＝0.7×2.4＝1.68。","小数乘法"),
+q("u1b","小数乘法","提高","一桶油重 4.5 千克，卖出它的 0.6 倍后还剩多少千克？",["1.8","2.7","3.0","7.2"],1,"①卖出的质量：4.5×0.6＝2.7千克。②剩余：4.5－2.7＝1.8千克。注意“卖出它的0.6倍”是乘法关系，剩余要用总量减卖出量。正确选项应为1.8千克。","小数乘法"),
+q("u1c","小数乘法","挑战","一个长方形长 3.6 米，宽是长的 0.75 倍，面积是多少平方米？",["9.72","2.7","6.3","12.96"],0,"①先求宽：3.6×0.75＝2.7米。②面积＝长×宽＝3.6×2.7＝9.72平方米。③单位是平方米，不是米。","小数乘法"),
+q("u2a","位置","提高","小明在第4列第3行，用数对表示；向右平移2列、向上平移1行后的位置是？",["(6,4)","(2,4)","(6,2)","(4,6)"],0,"①数对中第一个数表示列，第二个数表示行。②原位置(4,3)。③向右2列，列数4＋2＝6；向上1行，行数3＋1＝4。④新位置(6,4)。","位置"),
+q("u3a","小数除法","提高","一根绳子长 8.4 米，每 0.7 米剪一段，最多能剪几段？",["10","11","12","14"],2,"①求段数用总长度÷每段长度：8.4÷0.7。②被除数和除数同时扩大10倍：84÷7＝12。③单位相同，商表示段数，所以能剪12段。","小数除法"),
+q("u3b","小数除法","挑战","某数的 1.2 倍比它的 0.7 倍多 3.5，某数是多少？",["5","6","7","8"],2,"设这个数为x。1.2x－0.7x＝3.5；0.5x＝3.5；x＝3.5÷0.5＝7。也可想成这个数的(1.2－0.7)倍是3.5。","小数除法"),
+q("u4a","可能性","提高","盒中有红球5个、蓝球3个、黄球2个，任意摸1个，摸到蓝球的可能性是多少？",["1/2","3/10","1/3","2/5"],1,"①球的总数＝5＋3＋2＝10个。②蓝球有3个。③每个球被摸到的机会相同，摸到蓝球的可能性＝3/10。","可能性"),
+q("u5a","简易方程","提高","学校买了5个篮球和每个18元的排球共花费246元，篮球每个多少元？（排球买3个）",["30元","38.4元","42元","36元"],0,"①先算排球总价：18×3＝54元。②篮球总价：246－54＝192元。③5个篮球单价相同，设篮球每个x元：5x＝192。④x＝192÷5＝38.4元。题目选项应对应38.4元。","简易方程"),
+q("u5b","简易方程","挑战","2(x－3.5)＝13，x等于多少？",["8","10","13","16"],1,"①等式两边同时除以2：x－3.5＝6.5。②等式两边同时加3.5：x＝10。③检验：2×(10－3.5)＝2×6.5＝13，成立。","简易方程"),
+q("u6a","多边形面积","提高","一个平行四边形底12厘米、高8厘米，与它等底等高的三角形面积是多少？",["96","48","24","192"],1,"①平行四边形面积＝12×8＝96平方厘米。②等底等高的三角形面积是平行四边形的一半。③96÷2＝48平方厘米。","多边形面积"),
+q("u6b","多边形面积","挑战","梯形上底6厘米，下底10厘米，高7厘米；若上底增加2厘米、下底不变，面积增加多少？",["7","14","21","28"],0,"①原梯形面积＝(6＋10)×7÷2＝56平方厘米。②新梯形面积＝(8＋10)×7÷2＝63平方厘米。③增加63－56＝7平方厘米。也可直接用上底增加部分形成的三角形面积：2×7÷2＝7。","多边形面积"),
+q("u7a","数学广角：植树问题","挑战","一条长180米的路一侧植树，两端都栽，每隔15米栽一棵，需要多少棵？",["12","13","14","15"],1,"①间隔数＝180÷15＝12段。②两端都栽时，棵数＝间隔数＋1。③12＋1＝13棵。画线段图数间隔，避免把间隔数误当棵数。","植树问题")
+],
+"下册":[
+q("d1a","观察物体（三）","提高","从正面看由3个同样小正方体横排组成，从左面看有2层，至少需要几个小正方体？",["4","5","6","7"],1,"①正面看到3列，说明至少有3个位置。②左面看到2层，至少有一个位置要叠放2个。③其余两个位置各放1个。④最少2＋1＋1＝4个。","观察物体"),
+q("d2a","因数与倍数","提高","36的因数中，既是偶数又是质数的数有几个？",["1","2","3","4"],0,"①质数只有两个因数。②36的因数里，偶数质数只有2。③所以符合条件的数只有1个。注意1不是质数。","因数与倍数"),
+q("d2b","因数与倍数","挑战","一个数既是24的因数，又是36的因数，这样的数中最大的是？",["6","8","12","18"],2,"①同时是24和36的因数，就是它们的公因数。②列出24的因数：1、2、3、4、6、8、12、24。③36的因数：1、2、3、4、6、9、12、18、36。④最大公因数是12。","因数与倍数"),
+q("d3a","长方体和正方体","提高","一个长方体长8厘米、宽5厘米、高4厘米，棱长总和是多少？",["17","34","68","160"],2,"①长方体有4条长、4条宽、4条高。②棱长总和＝4×(长＋宽＋高)。③4×(8＋5＋4)＝4×17＝68厘米。","长方体和正方体"),
+q("d3b","长方体和正方体","挑战","一个正方体棱长扩大到原来的3倍，表面积扩大到原来的多少倍？",["3","6","9","27"],2,"①正方体表面积＝6a²。②棱长变为3a，新表面积＝6×(3a)²＝54a²。③原来是6a²，54a²÷6a²＝9。表面积扩大9倍，体积则扩大27倍。","长方体和正方体"),
+q("d4a","分数的意义和性质","提高","把5/6的分子加上10，要使分数大小不变，分母应加上多少？",["10","12","15","18"],2,"①分子5加10变成15，扩大了3倍。②要使分数大小不变，分母也扩大3倍：6×3＝18。③分母应增加18－6＝12。答案为12。","分数的意义和性质"),
+q("d4b","分数的意义和性质","挑战","一根绳子第一次用去全长的1/4，第二次用去剩下的1/3，还剩全长的几分之几？",["1/2","5/12","7/12","2/3"],2,"①把全长看作1。第一次后剩：1－1/4＝3/4。②第二次用去剩下的1/3，即3/4×1/3＝1/4。③最后剩：3/4－1/4＝1/2。也可算3/4×(1－1/3)=1/2。正确答案1/2。","分数应用"),
+q("d5a","图形的运动（三）","提高","一个图形绕某点顺时针旋转90°，对应点到旋转中心的距离会怎样？",["变长","变短","不变","变为两倍"],2,"旋转只改变图形的位置和方向，不改变对应点到旋转中心的距离，也不改变图形的形状和大小。","图形运动"),
+q("d6a","分数加减法","提高","3/4－1/6＋1/3＝？",["11/12","5/12","7/12","1"],0,"①分母4、6、3的最小公倍数是12。②通分：3/4＝9/12，1/6＝2/12，1/3＝4/12。③按从左到右计算：9/12－2/12＋4/12＝11/12。","分数加减法"),
+q("d7a","折线统计图","提高","某周体温记录为36.5、36.7、37.0、36.8、36.6℃。折线统计图最适合突出表现什么？",["各类别占比","数量随时间变化趋势","物体形状","精确计算面积"],1,"折线统计图用点表示数据、用线段连接，特别适合表示数量随时间变化的趋势。柱状统计图更便于比较数量多少。","折线统计图"),
+q("d8a","数学广角：找次品","挑战","9个外观相同的零件中有1个次品，次品较轻。用天平称，至少称几次一定能找出次品？",["1","2","3","4"],1,"①把9个分成3组，每组3个。第一次称3个对3个。②若平衡，次品在未称的3个中；若不平衡，次品在较轻的那组3个中。③第二次从可疑的3个中取1个对1个：平衡则第三个是次品；不平衡则较轻者是次品。④共最多2次。","找次品")
+]};
+const olymp=[
+q("o1","假设法","挑战","鸡兔共35只，脚共94只，兔有多少只？",["10","12","15","17"],1,"方法一：假设全是鸡。35×2＝70只脚，比实际少94－70＝24只。每把一只鸡换成兔，多2只脚，所以兔有24÷2＝12只。方法二：设兔x只，鸡(35－x)只。4x＋2(35－x)=94，4x＋70－2x=94，2x=24，x=12。检验：兔12只、鸡23只，脚48＋46＝94只。","奥数"),
+q("o2","盈亏问题","挑战","同学们分糖果，每人分8颗还剩12颗；每人分10颗则少6颗。共有多少名同学？",["6","8","9","10"],1,"①两种分法的总差额＝剩下的12颗＋缺少的6颗＝18颗。②每人多分10－8＝2颗。③人数＝18÷2＝9人。④糖果总数＝9×8＋12＝84颗。注意答案问人数，是9人。","奥数"),
+q("o3","数列规律","挑战","数列1、2、4、7、11、16……第10项是多少？",["45","46","47","48"],2,"①观察相邻两项的差：1、2、3、4、5……②下一项依次加6、7、8、9。③第7项22，第8项29，第9项37，第10项46。④也可用第n项＝1＋(1＋2＋…＋(n－1))。第10项＝1＋45＝46。","奥数"),
+q("o4","行程问题","挑战","甲乙两地相距240千米，甲车每小时行60千米，乙车每小时行40千米，两车同时相向而行，几小时相遇？",["2","2.4","3","4"],0,"①相向而行，速度要相加：60＋40＝100千米/时。②相遇时间＝路程÷速度和＝240÷100＝2.4小时。③2.4小时即2小时24分钟。注意不是分别用240除以某一辆车的速度。","奥数"),
+q("o5","图形面积","挑战","一个长方形长12厘米、宽8厘米，剪去一个边长4厘米的正方形，剩余面积是多少？",["64","72","80","96"],1,"①先求整体长方形面积：12×8＝96平方厘米。②剪去正方形面积：4×4＝16平方厘米。③剩余面积：96－16＝80平方厘米。④检查：16＋80＝96。若题目阴影形状不规则，先把图形拆成规则图形或用整体减空白。","奥数"),
+q("o6","排列组合","挑战","用数字1、2、3、4组成没有重复数字的两位数，可以组成多少个？",["8","10","12","16"],2,"①十位有4种选择。②十位选定后，个位不能重复，还有3种选择。③根据乘法原理：4×3＝12个。④若题目允许重复，才是4×4＝16个。","奥数"),
+q("o7","逆推问题","挑战","一个数先乘3，再加12，最后除以6，结果是9。原数是多少？",["10","12","14","16"],1,"逆推要从最后一步倒着来。①最后除以6得到9，倒回去乘6：9×6＝54。②倒回加12：54－12＝42。③倒回乘3：42÷3＝14。④原数是14。检验：(14×3＋12)÷6＝54÷6＝9。正确选项为14。","奥数")
+];
+const english={
+"填空":[
+{w:"This is ___ book.",a:"a",e:"book是以辅音音素开头的可数名词单数，前面用不定冠词a。完整句子：This is a book.（这是一本书。）"},
+{w:"I ___ a student.",a:"am",e:"主语是I时，be动词用am。I am a student.（我是一名学生。）"},
+{w:"She ___ not a teacher.",a:"is",e:"主语she是第三人称单数，be动词用is。否定句在is后加not：She is not a teacher."},
+{w:"There ___ two pens on the desk.",a:"are",e:"two pens是复数，There be句型遵循就近一致，这里用are。"},
+{w:"What ___ your name?",a:"is",e:"询问姓名：What is your name? 主语your name是单数，使用is。"},
+{w:"I can ___ English.",a:"speak",e:"情态动词can后接动词原形，因此用speak，不用speaks或speaking。"}
+],
+"选择":[
+q("e1","冠词","基础","This is ___ apple.",["a","an","the","不填"],1,"apple以元音音素开头，单数可数名词前用an。"),
+q("e2","代词","基础","___ is my mother.（她是我的妈妈。）",["He","She","It","They"],1,"mother是女性，使用人称代词She。"),
+q("e3","be动词","基础","You ___ a good boy.",["am","is","are","be"],2,"主语you搭配are。"),
+q("e4","一般疑问句","基础","—Are you a student? —Yes, ___.",["I am","I is","you are","I do"],0,"be动词开头的一般疑问句，肯定回答用Yes, 主语+be。主语要由you变为I，所以是Yes, I am."),
+q("e5","名词复数","提高","Which is the plural of 'man'?",["mans","mens","men","manes"],2,"man是不规则名词复数，man变men；woman变women。"),
+q("e6","介词","提高","The book is ___ the table.",["in","on","at","to"],1,"表示物体在桌子表面上，用介词on。")
+],
+"背单词":[
+{w:"hello",m:"你好；喂",ex:"Hello, Lucy! 你好，露西！",p:"he-llo"},
+{w:"teacher",m:"教师",ex:"She is a teacher. 她是一名教师。",p:"teach-er"},
+{w:"student",m:"学生",ex:"I am a student. 我是一名学生。",p:"stu-dent"},
+{w:"window",m:"窗户",ex:"Open the window, please. 请打开窗户。",p:"win-dow"},
+{w:"umbrella",m:"雨伞",ex:"This is my umbrella. 这是我的雨伞。",p:"um-brel-la"},
+{w:"kitchen",m:"厨房",ex:"The kitchen is clean. 厨房很干净。",p:"kitch-en"},
+{w:"beautiful",m:"漂亮的；美丽的",ex:"What a beautiful flower! 多漂亮的花啊！",p:"beau-ti-ful"},
+{w:"daughter",m:"女儿",ex:"She is their daughter. 她是他们的女儿。",p:"daugh-ter"},
+{w:"family",m:"家庭；家人",ex:"I love my family. 我爱我的家人。",p:"fam-i-ly"},
+{w:"usually",m:"通常",ex:"I usually get up at seven. 我通常七点起床。",p:"u-su-al-ly"}
+]};
+const olympSet=olymp;
+let section="math",unit="小数乘法",items=[],index=0,selected=null,locked=false,engType="填空";
+let stats=JSON.parse(localStorage.g5statsV2||'{"stars":0,"coins":0,"done":0,"right":0}');
+let records=JSON.parse(localStorage.g5recordsV2||"[]");
+const $=id=>document.getElementById(id);
+function save(){localStorage.g5statsV2=JSON.stringify(stats);localStorage.g5recordsV2=JSON.stringify(records);$("stars").textContent=stats.stars;$("coins").textContent=stats.coins;$("done").textContent=stats.done;$("rate").textContent=stats.done?Math.round(stats.right/stats.done*100)+"%":"—"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function allItems(){if(section==="math")return math[unit]||[];if(section==="olym")return olympSet.filter(x=>x.unit===unit);if(section==="en"&&engType==="选择")return english["选择"].filter(x=>x.unit===unit);return []}
+function filters(){let arr=section==="math"?Object.keys(math):section==="olym"?[...new Set(olympSet.map(x=>x.unit))]:Object.keys(english);$("filters").innerHTML=arr.map((x,i)=>'<button data-unit="'+esc(x)+'" class="'+(x===unit?"on":"")+'">'+x+'</button>').join("")}
+function setItems(){items=allItems();index=0;draw()}
+function draw(){let q=items[index];selected=null;locked=false;$("fb").className="feedback hidden";$("next").disabled=true;$("next").textContent="提交答案";$("diagram").innerHTML=q?.diagram||"";$("count").textContent=q?"第 "+(index+1)+" / "+items.length+" 题 · "+(q.level||"词汇练习"):"本分类内容正在扩充";$("prompt").textContent=q?.text||q?.w||"本组练习完成";$("answerArea").innerHTML="";if(!q){$("fb").className="feedback";$("fb").textContent="本组练习完成！可以切换其他单元继续。";return}
+if(q.opts){let box=document.createElement("div");box.className="opts";q.opts.forEach((v,n)=>{let b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+n)+". "+v;b.onclick=()=>choose(n);box.appendChild(b)});$("answerArea").appendChild(box)}
+else if(section==="en"&&engType==="填空"){let inp=document.createElement("input");inp.className="input";inp.id="fill";inp.placeholder="在这里填写英文答案";inp.autocomplete="off";$("answerArea").appendChild(inp);inp.addEventListener("input",()=>{$("next").disabled=!inp.value.trim()})}
+else if(section==="en"&&engType==="背单词"){$("answerArea").innerHTML='<div class="word">'+esc(q.w)+'</div><p>音节提示：'+esc(q.p)+'</p><p>中文意思：'+esc(q.m)+'</p><p>'+esc(q.ex)+'</p><button class="primary" id="known">我记住了</button>'; $("known").onclick=()=>{selected=0;advance()}}
+}
+function choose(n){if(locked)return;selected=n;[...$("answerArea").querySelectorAll(".opt")].forEach((b,j)=>b.classList.toggle("sel",j===n));$("next").disabled=false}
+function explanation(q,answer,correct){return (correct?"答对了！⭐":"再仔细看看，这道题答错了。")+"
+正确答案："+answer+"
+
+【解题思路】
+"+q.explain+"
+
+【知识点】"+(q.unit||"英语基础")+"
+
+【学习提醒】先说清楚题目问什么，再列式或判断；最后检查单位、运算顺序和答案是否合理。"}
+function advance(){let q=items[index];if(!q)return;if(!locked){let response;if(q.opts){if(selected===null)return;response=q.opts[selected]}else if(section==="en"&&engType==="填空"){response=$("fill").value.trim();if(!response)return}else response="已完成背诵";let answer=q.opts?q.opts[q.ans]:q.a;let ok=q.opts?selected===q.ans:section==="en"&&engType==="填空"?response.toLowerCase()===String(q.a).toLowerCase():true;locked=true;stats.done++;if(ok){stats.right++;stats.stars++;stats.coins+=5}let rec={time:new Date().toLocaleString(),subject:section==="math"?"数学"+(unit):section==="olym"?"奥数·"+unit:"新概念英语·"+engType,question:q.text||q.w,response,answer,correct:ok,explain:q.explain||q.e||q.m,unit:q.unit||unit};records.unshift(rec);save();if(q.opts){[...$("answerArea").querySelectorAll(".opt")].forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add("ok");if(j===selected&&!ok)b.classList.add("no")})}
+$("fb").className="feedback";$("fb").textContent=section==="en"&&engType==="背单词"?"已完成本词记忆！
+
+"+q.m+"
+"+q.ex:explanation(q,answer,ok);$("next").textContent=index===items.length-1?"完成本组":"下一题";$("next").disabled=false;
+}else{if(index<items.length-1){index++;draw()}else{$("prompt").textContent="🎉 本组完成！";$("answerArea").innerHTML="";$("fb").className="feedback";$("fb").textContent="可以切换其他单元继续练习。";$("next").disabled=true;$("next").textContent="已完成"}}}
+function view(v){section=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));["practice","records","wrong","geo"].forEach(id=>$(id).classList.toggle("hidden",id!==(v==="records"?"records":v==="wrong"?"wrong":v==="geo"?"geo":"practice")));if(v==="math"){unit="小数乘法";$("title").textContent="人教版五年级数学";filters();setItems()}else if(v==="olym"){unit=olymSet[0].unit;$("title").textContent="奥数思维训练";filters();setItems()}else if(v==="en"){unit="填空";engType="填空";$("title").textContent="新概念英语第一册";filters();setItems()}else if(v==="records")renderRecords();else if(v==="wrong")renderWrong()}
+$("tabs").onclick=e=>{let b=e.target.closest("[data-v]");if(b)view(b.dataset.v)};
+$("filters").onclick=e=>{let b=e.target.closest("[data-unit]");if(!b)return;unit=b.dataset.unit;if(section==="en")engType=unit;filters();if(section==="en"&&unit==="背单词"){items=english["背单词"].map(w=>({w:w.w,p:w.p,m:w.m,ex:w.ex,unit:"背单词"}));index=0;draw()}else setItems()};
+$("next").onclick=advance;$("restart").onclick=()=>{index=0;draw()};
+function renderRecords(){$("recordList").innerHTML=records.length?records.map((r,i)=>'<div class="record"><span class="tag">'+esc(r.subject)+'</span> <span class="'+(r.correct?"correct":"wrong")+'">'+(r.correct?"答对":"答错")+'</span><p><b>'+(i+1)+". "+esc(r.question)+'</b></p><p>你的答案：'+esc(r.response)+'　正确答案：'+esc(r.answer)+'</p><button class="secondary" data-ex="'+i+'">查看解析</button><div class="feedback hidden" id="ex'+i+'">'+esc(r.explain)+'</div><div class="small">'+esc(r.time)+'</div></div>').join(""):'<p class="muted">还没有答题记录。</p>'}
+function renderWrong(){let ws=records.filter(r=>!r.correct);$("wrongList").innerHTML=ws.length?ws.map((r,i)=>'<div class="record"><span class="tag">'+esc(r.subject)+'</span><p><b>'+(i+1)+". "+esc(r.question)+'</b></p><p class="wrong">你的答案：'+esc(r.response)+'</p><p class="correct">正确答案：'+esc(r.answer)+'</p><div class="feedback">'+esc(r.explain)+'</div></div>').join(""):'<p class="muted">太棒了！目前没有错题。</p>'}
+$("recordList").onclick=e=>{let b=e.target.closest("[data-ex]");if(b)$("ex"+b.dataset.ex).classList.toggle("hidden")};
+$("clearWrong").onclick=()=>{if(confirm("确定从错题本中移除错题记录吗？（全部答题记录仍保留）")){records=records.filter(r=>r.correct);save();renderWrong()}};
+$("curtainRange").oninput=e=>{let pct=Number(e.target.value),width=480*(100-pct)/100;$("curtain").setAttribute("width",width);$("folds").setAttribute("d",Array.from({length:8},(_,i)=>"M"+(85+i*30)+" 35V240").join(" "));$("rangeValue").textContent="遮住 "+(100-pct)+"% · 露出 "+pct+"%";$("exposedLabel").setAttribute("x",70+width+(480-width)/2);$("exposedLabel").textContent="露出 "+pct+"%";$("curtainExplain").textContent="当前窗帘遮住 "+(100-pct)+"%，露出 "+pct+"%。若窗户高为6分米、宽为12分米，窗户总面积72平方分米；露出面积＝72×"+pct+"%＝"+(72*pct/100)+"平方分米。"};
+save();view("math");
 </script></body></html>
